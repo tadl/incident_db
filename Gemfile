@@ -22,6 +22,7 @@ gem "omniauth-google-oauth2", ">= 1.2.3"
 gem "omniauth-rails_csrf_protection"
 gem "config"
 gem "image_processing"
+gem "ruby-vips", require: false
 gem "activestorage-validator"
 gem "pg_search"
 gem "sidekiq"
