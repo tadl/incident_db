@@ -95,6 +95,22 @@ class NotificationJobsTest < ActiveJob::TestCase
     end
   end
 
+  test "expiration notices catch up after downtime and leave older history alone" do
+    today = Date.current
+    with_notification_addresses do
+      @suspension.update_columns(until: today - 8.days, expired_email_sent: false)
+      assert_no_emails { CheckExpiredSuspensions.new.perform }
+      @suspension.update_columns(until: today - 7.days)
+      with_env("UNSUSPEND_EMAIL_TO" => "") do
+        assert_no_emails { CheckExpiredSuspensions.new.perform }
+        refute @suspension.reload.expired_email_sent?
+      end
+      assert_emails(1) { CheckExpiredSuspensions.new.perform }
+      assert @suspension.reload.expired_email_sent?
+      assert_no_emails { CheckExpiredSuspensions.new.perform }
+    end
+  end
+
   test "expiration notices use the override recipients or fall back to suspension staff" do
     @suspension.update_columns(until: Date.yesterday)
 
