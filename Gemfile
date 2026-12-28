@@ -3,6 +3,7 @@ source "https://rubygems.org"
 ruby file: ".ruby-version"
 
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
+gem "psych", ">= 5.5.4", require: false
 gem "pg", "~> 1.1"
 gem "puma"
 gem "bootsnap", require: false
